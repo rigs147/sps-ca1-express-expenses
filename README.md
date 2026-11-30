@@ -1,5 +1,36 @@
 # Meridian Expenses — Node.js / Express
 
+## CA2 security testing pipeline
+
+Setup instructions are in the original CA1 README below.
+
+### Run the security tests
+
+```bash
+npm ci
+node --test tests/security/claim-ownership.test.js
+```
+
+The tests create their own temporary database and signing secret. You can run
+them without creating a `.env` file or seeding the application first.
+
+The four tests check that:
+
+- Staff can read their own claims and receive `404` for another staff member’s claim.
+- The same ownership rule applies to receipt downloads.
+- A claim for `0.01` is saved. Zero and negative amounts are rejected.
+- Anonymous export requests are redirected to login, ordinary staff receive
+  `403`, and a finance user can download the CSV.
+
+### CI pipeline
+
+Every pull request runs five jobs in `.github/workflows/semgrep.yml`:
+a general Semgrep scan, a dedicated SQL injection check, `npm audit`, Gitleaks
+and the application security tests. The SQL injection check and the application
+security tests must both pass before a pull request can merge into `main`.
+
+## Original CA1 Readme
+
 Issued for **CCT PGDip Cybersecurity (Sep 2026 intake)**, Secure Programming and Scripting, **CA1 (40%)**.
 
 > ## ⚠️ This application is deliberately insecure
