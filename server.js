@@ -89,7 +89,7 @@ app.get('/claim/:id', (req, res) => {
   const u = currentUser(req);
   if (!u) return res.redirect('/login');
   const row = db.prepare('SELECT * FROM claims WHERE id = ?').get(req.params.id);
-  if (!canViewClaim(u, row)) return res.status(404).send('Not found');
+  if (!row) return res.status(404).send('Not found');
   res.render('claim', { c: row });
 });
 
